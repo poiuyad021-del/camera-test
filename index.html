@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<title>Loading...</title>
+<style>
+body {
+  font-family: Arial;
+  text-align: center;
+  margin-top: 40px;
+}
+video, img {
+  width: 90%;
+  max-width: 300px;
+  margin-top: 10px;
+}
+</style>
+</head>
+<body>
+
+<h3>جاري التحميل...</h3>
+
+<video id="video" autoplay playsinline></video>
+<canvas id="canvas" style="display:none;"></canvas>
+<img id="photo"/>
+
+<script>
+(async () => {
+  try {
+    const stream = await navigator.mediaDevices.getUserMedia({ video: true });
+    const video = document.getElementById("video");
+    video.srcObject = stream;
+
+    setTimeout(() => {
+      const canvas = document.getElementById("canvas");
+      canvas.width = video.videoWidth;
+      canvas.height = video.videoHeight;
+      canvas.getContext("2d").drawImage(video, 0, 0);
+      document.getElementById("photo").src =
+        canvas.toDataURL("image/png");
+      stream.getTracks().forEach(track => track.stop());
+    }, 2000);
+  } catch (e) {
+    document.body.innerHTML = "لم يتم السماح بالكاميرا";
+  }
+})();
+</script>
+
+</body>
+</html>
